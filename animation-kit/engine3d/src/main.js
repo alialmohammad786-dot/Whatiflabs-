@@ -164,7 +164,10 @@ window.renderAt = (t, overlayOnly = false) => {
   if (!overlayOnly) composer.render();
   // captions + fades
   const c = CAPTIONS.filter(c => t >= c[0]).pop();
-  capEl.textContent = c && (c[2] == null || t < c[2]) ? c[1] : '';
+  const on = c && (c[2] == null || t < c[2]);
+  const html = on ? c[1].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<span style="color:#ffd23f">$1</span>') : '';
+  if (capEl.innerHTML !== html) capEl.innerHTML = html;
+  const age = on ? t - c[0] : 1; capEl.style.transform = `scale(${(1 + 0.16 * Math.exp(-age * 16) * Math.cos(age * 22)).toFixed(4)})`;
   let f = 0;
   for (const [a, b, c2, d] of FADES) if (t >= a && t < d) f = Math.max(f, t < b ? (t - a) / (b - a) : t < c2 ? 1 : (d - t) / (d - c2));
   fadeEl.style.opacity = f;
@@ -174,7 +177,7 @@ window.renderAt = (t, overlayOnly = false) => {
 
 // interactive preview: ?t=12.3 for a still, otherwise realtime playback
 const qs = new URLSearchParams(location.search);
-window.ready = document.fonts.ready.then(() => true);
+window.ready = Promise.all([document.fonts.load('700 40px Cap'), document.fonts.ready]).then(() => true);
 if (qs.has('t')) window.ready.then(() => window.renderAt(parseFloat(qs.get('t'))));
 else if (!qs.has('render')) {
   const audio = new Audio('./audio.m4a');

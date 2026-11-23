@@ -187,7 +187,7 @@ export function makeHuman(outfit = 'plate', opts = {}) {
 
   // neck + head
   const neck = new THREE.Group(); neck.position.y = 0.36; chest.add(neck);
-  const neckM = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, 0.12, 24), knight ? M.steelDark : M.skin);
+  const neckM = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.066, 0.12, 24), knight ? M.steelDark : M.skin);
   neckM.position.y = 0.04; neck.add(neckM);
   const H = buildHead(M, { helmet: knight, hood: outfit === 'archer' });
   H.head.position.y = 0.085; neck.add(H.head);

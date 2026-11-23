@@ -88,11 +88,15 @@ const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 1.6);
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.28 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.28 }, uAberr: { value: 0 }, uFlash: { value: 0 }, uHaze: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig, uAberr, uFlash, uHaze; uniform vec3 uTint; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*7.13) * 43758.5453); }
-    void main(){ vec4 c = texture2D(tDiffuse, vUv);
+    void main(){ vec2 uv = vUv;
+      uv += vec2(sin(uv.y * 38. + uTime * 11.) + 0.5 * sin(uv.y * 91. - uTime * 17.), cos(uv.x * 29. + uTime * 9.)) * uHaze * 0.0035;
+      vec2 dd = (uv - 0.5) * uAberr * 0.014;
+      vec4 c = vec4(texture2D(tDiffuse, uv + dd).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - dd).b, 1.);
+      c.rgb *= uTint; c.rgb += uFlash;
       vec2 q = vUv - 0.5; q.x *= 0.5625;
       c.rgb *= 1.0 - uVig * smoothstep(0.18, 0.62, length(q));
       c.rgb += (h(vUv*1920.0) - 0.5) * 0.014;
@@ -160,7 +164,7 @@ window.renderAt = (t, overlayOnly = false) => {
   bokeh.uniforms.nearClip.value = cam.near; bokeh.uniforms.farClip.value = cam.far;
   bloom.strength = (r.bloom ?? 0.35) * 0.6;
   renderer.toneMappingExposure = r.exposure ?? 1.0;
-  grade.uniforms.uTime.value = t;
+  grade.uniforms.uTime.value = t; grade.uniforms.uAberr.value = r.aberr ?? 0; grade.uniforms.uFlash.value = r.flash ?? 0; grade.uniforms.uHaze.value = r.haze ?? 0; grade.uniforms.uTint.value.set(...(r.tint || [1, 1, 1]));
   if (!overlayOnly) composer.render();
   // captions + fades
   const c = CAPTIONS.filter(c => t >= c[0]).pop();

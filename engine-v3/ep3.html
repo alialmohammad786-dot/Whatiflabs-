@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><!-- engine v3 page: three r169 + N8AO, word captions -->
+<style>
+@font-face{font-family:Inter;font-weight:600;src:url(inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(inter-latin-700-normal.woff2)}
+@font-face{font-family:CG;font-style:normal;font-weight:600;src:url(cormorant-garamond-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage,#ui{position:absolute;inset:0}#ui{color:#fff;pointer-events:none}
+#bands{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(4,6,12,0.42) 0px, rgba(4,6,12,0.18) 300px, rgba(4,6,12,0) 460px)}
+#hud{position:absolute;top:140px;left:0;right:0;text-align:center}
+#lab,#sub{font-family:Inter;font-weight:600;font-size:25px;letter-spacing:6px;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+#num{font-family:CG;font-weight:600;font-size:124px;line-height:1.02;font-variant-numeric:lining-nums;text-shadow:0 3px 20px rgba(0,0,0,.7);display:inline-block}
+#title{position:absolute;top:470px;left:40px;right:40px;text-align:center;font-family:CG;font-weight:600;font-size:112px;line-height:1.02;text-shadow:0 4px 26px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+#title b{font-weight:600;color:#ffd257}
+#wc{position:absolute;top:1385px;left:50px;right:50px;text-align:center;font-family:Inter;font-weight:700;font-size:82px;line-height:1.08;letter-spacing:-1px;-webkit-text-stroke:14px rgba(0,0,0,.92);paint-order:stroke fill;text-shadow:0 6px 22px rgba(0,0,0,.6)}
+#wc b{color:#ffd21f}
+#flash,#black{position:absolute;inset:0;opacity:0}#flash{background:#fff}#black{background:#000}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three169/build/three.module.js","three/addons/":"./node_modules/three169/examples/jsm/","three/examples/jsm/":"./node_modules/three169/examples/jsm/","postprocessing":"./pp_stub.js","n8ao":"./node_modules/n8ao/dist/N8AO.js"}}</script>
+</head><body><div id="stage"></div><div id="ui"><div id="bands"></div><div id="hud"><div id="lab"></div><div id="num"></div><div id="sub"></div></div><div id="title"></div><div id="wc"></div><div id="black"></div><div id="flash"></div></div>
+<script>const s=document.createElement('script');s.type='module';s.src='ep_'+new URLSearchParams(location.search).get('e')+'.js';Promise.all(['600 20px Inter','700 20px Inter','600 20px CG'].map((f)=>document.fonts.load(f,'Ag1'))).then(()=>document.body.appendChild(s));</script></body></html>

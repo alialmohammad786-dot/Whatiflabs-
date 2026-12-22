@@ -1,0 +1,59 @@
+{
+ "duration": 39.5,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Is sleeping three to eleven, the same as ten to six?",
+   "start": 0.2,
+   "end": 3.213
+  },
+  {
+   "i": 1,
+   "text": "Same guy, cloned. Both get exactly eight hours.",
+   "start": 3.513,
+   "end": 6.727
+  },
+  {
+   "i": 2,
+   "text": "But your brain runs on a clock, and sunlight sets it.",
+   "start": 7.077,
+   "end": 9.785
+  },
+  {
+   "i": 3,
+   "text": "At ten, that clock says sleep. Clone one drifts off in the dark.",
+   "start": 10.085,
+   "end": 13.534
+  },
+  {
+   "i": 4,
+   "text": "Clone two goes down at three. By sunrise, he's only halfway through.",
+   "start": 13.834,
+   "end": 17.829
+  },
+  {
+   "i": 5,
+   "text": "Light leaks in, and he sleeps through the morning sun that resets his clock.",
+   "start": 18.079,
+   "end": 22.01
+  },
+  {
+   "i": 6,
+   "text": "In eighty-eight thousand people, falling asleep after midnight was linked to a twenty-five percent higher risk of heart disease.",
+   "start": 22.36,
+   "end": 29.774
+  },
+  {
+   "i": 7,
+   "text": "But here's the twist. Sleeping at the same times every day predicted a longer life, better than hours slept.",
+   "start": 30.174,
+   "end": 36.688
+  },
+  {
+   "i": 8,
+   "text": "So, what time do you fall asleep?",
+   "start": 37.038,
+   "end": 38.701
+  }
+ ]
+}

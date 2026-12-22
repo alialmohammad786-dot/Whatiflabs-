@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:CG;font-style:italic;font-weight:500;src:url(cormorant-garamond-latin-500-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#b{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,6,12,0) 1300px,rgba(4,6,12,.36) 1430px,rgba(4,6,12,.36) 1580px,rgba(4,6,12,0) 1730px)}
+#cap{position:absolute;top:1430px;left:70px;right:70px;text-align:center;color:#fff;font-family:CG;font-style:italic;font-weight:500;font-size:62px;line-height:1.15;text-shadow:0 3px 16px rgba(0,0,0,.75)}</style>
+<div id="b"></div><div id="cap"></div><script>
+const C=[[2.8,6.0,'You’re the captain, minutes from<br>landing in Hong Kong.'],[6.2,9.4,'Then the engines go to full power.<br>On their own.'],[9.6,12.75,'You pull the levers back.<br>They push forward again.'],[12.95,16.4,'Autothrottle, off. Fuel, off.<br>Nothing works.'],[16.6,19.8,'You turn to your first officer.<br>The seat is empty.'],[20.0,22.9,'Then you see the city.<br>And it’s coming fast.'],[23.1,26.0,'You pull up.<br>But the yoke is locked solid.'],[26.2,28.9,'So you look at your family,<br>one last time.'],[29.1,30.9,'And you close your eyes.'],[32.75,34.4,'“Captain? Are you okay?”'],[34.6,37.35,'Blue sky. Calm engines.<br>You were asleep.'],[37.55,41.6,'Some airlines really do let pilots nap.<br>It’s called controlled rest.']];
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},c=document.getElementById('cap'),b=document.getElementById('b');
+window.at=t=>{let h='',o=0,s=1;for(const[a,e,x]of C){const f=(t<a||t>e)?0:Math.min(1,(t-a)/.25,(e-t)/.25);if(f>0){h=x;o=f;s=.9+.1*sm((t-a)/.3);break}}c.innerHTML=h;c.style.opacity=o;c.style.transform=`scale(${s})`;b.style.opacity=o;return h+'|'+o.toFixed(3)+'|'+s.toFixed(4)};
+document.fonts.load('italic 500 62px CG','Ag1').then(()=>window.READY=true)</script>

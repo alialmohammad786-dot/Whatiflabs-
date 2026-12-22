@@ -1,0 +1,51 @@
+1
+00:00:00,200 --> 00:00:03,213
+Is sleeping three to eleven, the same as ten to six?
+
+2
+00:00:03,513 --> 00:00:04,676
+Same guy, cloned.
+
+3
+00:00:04,676 --> 00:00:06,727
+Both get exactly eight hours.
+
+4
+00:00:07,077 --> 00:00:09,785
+But your brain runs on a clock, and sunlight sets it.
+
+5
+00:00:10,085 --> 00:00:11,702
+At ten, that clock says sleep.
+
+6
+00:00:11,702 --> 00:00:13,534
+Clone one drifts off in the dark.
+
+7
+00:00:13,834 --> 00:00:15,538
+Clone two goes down at three.
+
+8
+00:00:15,538 --> 00:00:17,829
+By sunrise, he's only halfway through.
+
+9
+00:00:18,079 --> 00:00:22,010
+Light leaks in, and he sleeps through the morning sun that resets his clock.
+
+10
+00:00:22,360 --> 00:00:29,774
+In eighty-eight thousand people, falling asleep after midnight was linked to a twenty-five percent higher risk of heart disease.
+
+11
+00:00:30,174 --> 00:00:31,441
+But here's the twist.
+
+12
+00:00:31,441 --> 00:00:36,688
+Sleeping at the same times every day predicted a longer life, better than hours slept.
+
+13
+00:00:37,038 --> 00:00:38,701
+So, what time do you fall asleep?

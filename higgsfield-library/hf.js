@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // raw files face +X; the exceptions are listed here (extra turn in radians)
-const TURN = { submarine: Math.PI, helicopter: Math.PI, bomb: 0, mosquito: 0, eyeball: -Math.PI / 2 + 0.87 };
+const TURN = { submarine: Math.PI, helicopter: Math.PI, bomb: 0, mosquito: 0, whale: 0, eyeball: -Math.PI / 2 + 0.87 };
 const cache = new Map();
 export async function hf(name, { size = 1, base = 'higgsfield-library/models', ground = true, turn } = {}) {
   const url = `${base}/${name}.glb`;

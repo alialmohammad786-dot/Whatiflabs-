@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:CG;font-style:italic;font-weight:500;src:url(cormorant-garamond-latin-500-italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#b{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,6,12,0) 1300px,rgba(4,6,12,.36) 1430px,rgba(4,6,12,.36) 1580px,rgba(4,6,12,0) 1730px)}
+#cap{position:absolute;top:1430px;left:70px;right:70px;text-align:center;color:#fff;font-family:CG;font-style:italic;font-weight:500;font-size:62px;line-height:1.15;text-shadow:0 3px 16px rgba(0,0,0,.75)}</style>
+<div id="b"></div><div id="cap"></div><script>
+const C=[[2.8,5.95,'You start on pole.<br>Schumacher is right behind you.'],[6.3,9.45,'You carry a folded Austrian flag for<br>Roland Ratzenberger. He died yesterday.'],[10.0,12.35,'Green light.<br>You take the lead.'],[12.6,16.2,'But there’s a crash behind you.<br>The safety car comes out.'],[16.4,19.8,'It’s too slow. Your tyres are cooling.<br>You wave at it to speed up.'],[20.1,23.5,'Lap 6. The track is clear.<br>You go flat out.'],[23.8,27.1,'Schumacher is still there.<br>You don’t lift.'],[27.4,30.8,'Lap 7. 306 km/h.<br>Tamburello corner is next.'],[31.9,34.5,'This is where his race ended.'],[35.2,38.6,'The flag was found in his car.<br>He never got to raise it.'],[38.8,42.4,'Ayrton Senna, 1960 – 1994.<br>Three-time world champion.']];
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},c=document.getElementById('cap'),b=document.getElementById('b');
+window.at=t=>{let h='',o=0,s=1;for(const[a,e,x]of C){const f=(t<a||t>e)?0:Math.min(1,(t-a)/.25,(e-t)/.25);if(f>0){h=x;o=f;s=.9+.1*sm((t-a)/.3);break}}c.innerHTML=h;c.style.opacity=o;c.style.transform=`scale(${s})`;b.style.opacity=o;return h+'|'+o.toFixed(3)+'|'+s.toFixed(4)};
+document.fonts.load('italic 500 62px CG','Ag1').then(()=>window.READY=true)</script>

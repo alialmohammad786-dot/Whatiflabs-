@@ -1,0 +1,3 @@
+F1 engine (CC0): "F-1raceCar-IdleAndRaceStartDemo" by Ears68, Freesound 181187 (2012 Red Bull Renault V8), loops cut by mellow-road / cabin-tones / Eoin-s-Racing-Game. Re-pitched to 1994 V10 revs.
+Backfires (CC0): craigsmith, Freesound 675723. Crowd, wind, road car, birds, passing race cars, cloth, breath (CC0): Freesound clips via RezAIT00/rezsfx packs/field (FSD50K selection).
+Tyre squeal: jadbe-dev/mellow-road, public/sounds/CREDITS.md. Music: made in code for this video.

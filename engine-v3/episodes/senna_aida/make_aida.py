@@ -37,18 +37,18 @@ def fade(x, a, r): n = len(x); e = np.ones(n); A = int(a * SR); Rr = int(r * SR)
 c1 = load(FS + 'crowd-noise-at-parade-340969.ogg', 1, 12); m.add(fade(c1[:int(7.5 * SR)], .3, 2.0), 13.1, .42); ch_ = load(FS + 'crowd-cheer-430046.ogg', 0, 9); m.add(fade(ch_, .4, 5), 23.6, .5)
 def one(x, d=None): x = x / (np.abs(x).max() + 1e-9); return x if d is None else x[:int(d * SR)]
 def onset(x): e = np.abs(x); return max(0, int(np.argmax(e > e.max() * .35)) - int(.01 * SR))
-kr = load(FS + 'car-crash-from-inside-346300.ogg'); kr = one(kr[onset(kr):], 2.2)
-m.add(fade(lp(kr, 5200)[:int(1.1 * SR)], .002, .5), H1, .62); m.add(fade(kr, .002, .8), H2, 1.0)
+kr = load(FS + 'car-crash-from-inside-346300.ogg'); kr = np.tanh(one(kr[onset(kr):], 2.2) * 3.5)
+m.add(fade(lp(kr, 5200)[:int(1.1 * SR)], .002, .5), H1, .85); m.add(fade(kr, .002, .8), H2, 1.25)
 for a, g in ((H1, .5), (H2, .85)): t = tt(.6); m.add(np.sin(2 * np.pi * (46 * t + 4 * (1 - np.exp(-t * 20)))) * np.exp(-t * 7), a, g)
 sq = load(S + 'mr/public/sounds/tyre_squeal.mp3'); x = sq[int(1.0 * SR):int(2.0 * SR)]; m.add(fade(x, .03, .35), H1 + .05, .75); m.add(fade(sq[int(.8 * SR):int(2.0 * SR)], .2, .3), 36.7, .30); m.add(fade(bp(sq, 500, 5200)[int(.8 * SR):int(2.2 * SR)], .25, .5), 9.0, .26); m.add(fade(bp(sq, 500, 5200)[int(.8 * SR):int(2.0 * SR)], .25, .5), 2.8, .24)
-dr = load(FS + 'bike-tire-on-dirt-road-218301.ogg', 8, 5); dr = np.interp(np.arange(int(3.1 * SR)) * 1.55, np.arange(len(dr)), dr); m.add(dr * np.interp(np.arange(len(dr)) / SR, [0, .4, 1.5, 3.1], [0, 1.2, .8, 0]), 32.0, 1.0); m.add(dr[:int(1.5 * SR)] * np.interp(np.arange(int(1.5 * SR)) / SR, [0, 1.1, 1.5], [.1, .9, 0]), 36.9, .8)
+dr = load(FS + 'bike-tire-on-dirt-road-218301.ogg', 8, 5); dr = np.interp(np.arange(int(3.1 * SR)) * 1.55, np.arange(len(dr)), dr); m.add(dr * np.interp(np.arange(len(dr)) / SR, [0, .4, 1.5, 3.1], [0, 1.2, .8, 0]), 32.0, 1.5); m.add(dr[:int(1.5 * SR)] * np.interp(np.arange(int(1.5 * SR)) / SR, [0, 1.1, 1.5], [.1, .9, 0]), 36.9, 1.4)
 br = load(FS + 'man-gasp-of-breath-401333.ogg')
 for a, w in ((13.6, .35), (22.4, .4), (31.75, .7), (35.0, .4), (38.3, .7), (43.6, .45), (81.6, .30)): m.add(br, a, w)
 # cars going past: the real engine loop with distance and doppler
 src = [tape(load(S + 'cabin-tones/recordings/f1_v8_b.mp3'), 20), tape(load(S + 'Eoin-s-Racing-Game/assets/audio/engine-high.mp3'), 20)]
 def fly(tp, ms, dist, f, g, k, w=4.2):
     t = tt(2 * w) - w; x = -t * ms; r = np.sqrt(x ** 2 + dist ** 2); vr = np.gradient(r) * SR; dop = 343 / (343 + vr); y = src[k]; pos = np.cumsum(f * dop / (536.5, 541)[k]) % (len(y) - 2); q = np.interp(pos, np.arange(len(y)), y); q = q + .5 * bp(q, 180, 700); gn = (dist / r) ** 1.15; near = lp(q, 7000); far = lp(q, 1700); u = np.clip(gn * 1.3, 0, 1); q = (near * u + far * (1 - u)) * gn; e = np.minimum(1, (w - np.abs(t)) / .8); i0 = max(0, int((TS - (tp - w)) * SR)); m.add((q * e)[i0:], tp - w + i0 / SR, g)
-for tp, ms, dist, f, g, k in ((49.0, 62, 12.6, 760, .9, 0), (50.1, 60, 14.6, 700, .8, 1), (53.6, 61, 13.6, 800, .9, 0), (58.0, 64, 12.2, 730, 1.35, 1), (63.0, 60, 13.6, 760, .7, 0), (65.2, 66, 12.6, 730, 1.35, 1), (73.0, 54, 13.3, 690, .6, 0), (76.6, 40, 9.9, 560, .85, 0)): fly(tp, ms, dist, f, g, k)
+for tp, ms, dist, f, g, k in ((49.0, 62, 12.6, 760, .9, 0), (50.1, 60, 14.6, 700, .8, 1), (53.6, 61, 13.6, 800, .9, 0), (58.0, 64, 12.2, 730, 1.35, 1), (63.0, 60, 13.6, 760, .7, 0), (65.2, 66, 12.6, 730, 1.35, 1), (73.0, 54, 13.3, 690, .6, 0), (76.6, 40, 9.9, 560, .85, 0)): fly(tp, ms, dist, f, g * 1.7, k)
 for tp in (34.0, 35.2): m.add(np.zeros(10), tp, 0)
 b1 = load(FS + 'birds-singing-in-glen-250777.ogg'); wg = lp(load(FS + 'wind-on-grass-424740.ogg', 5, 11), 900)
 for a, g in ((40.5, .14), (47.0, .22), (55.0, .18), (62.0, .18), (81.0, .34)): m.add(fade(b1, .8, 1.5), a, g)

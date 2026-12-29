@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:03,400
+What if you were Ayrton Senna, one race before Imola?
+
+2
+00:00:03,800 --> 00:00:07,600
+QUALIFYING: You have one lap to be the fastest.
+
+3
+00:00:08,000 --> 00:00:12,600
+1:10.218: You beat Schumacher by 0.2 seconds.
+
+4
+00:00:13,700 --> 00:00:16,700
+PACIFIC GP 1994: You start on pole.
+
+5
+00:00:16,900 --> 00:00:19,900
+RACE 2 OF 16: Schumacher has 10 points. You have zero.
+
+6
+00:00:26,000 --> 00:00:29,300
+LAP 1: He gets away faster.
+
+7
+00:00:29,900 --> 00:00:31,500
+LAP 1: The first corner.
+
+8
+00:00:32,800 --> 00:00:36,000
+LAP 1: Häkkinen hits you from behind.
+
+9
+00:00:39,000 --> 00:00:42,200
+LAP 1: Then Larini’s Ferrari hits you too.
+
+10
+00:00:43,000 --> 00:00:46,600
+LAP 1: Your race lasted one corner.
+
+11
+00:00:47,600 --> 00:00:51,600
+TRACKSIDE: You don’t leave. You stay and listen.
+
+12
+00:00:52,400 --> 00:00:57,000
+TRACKSIDE: You think Schumacher’s car has banned traction control.
+
+13
+00:00:58,400 --> 00:01:01,600
+TRACKSIDE: It was never proven.
+
+14
+00:01:02,600 --> 00:01:06,000
+LAP 83: Schumacher leads every lap.
+
+15
+00:01:08,000 --> 00:01:11,200
+AFTER 2 RACES: He has 20 points. You have zero.
+
+16
+00:01:12,200 --> 00:01:16,000
+11TH PLACE: Roland Ratzenberger finishes his first F1 race.
+
+17
+00:01:16,800 --> 00:01:20,600
+11TH PLACE: It is the only one he ever finishes.
+
+18
+00:01:21,600 --> 00:01:25,200
+There are 14 races left.
+
+19
+00:01:29,000 --> 00:01:31,900
+14 days later.
+
+20
+00:01:32,300 --> 00:01:36,000
+IMOLA: 1 May 1994.
